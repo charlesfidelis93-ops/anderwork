@@ -6,10 +6,10 @@ const PAYSTACK_SECRET_KEY = process.env.PAYSTACK_SECRET_KEY!
 const WEBHOOK_SECRET = process.env.PAYSTACK_WEBHOOK_SECRET!
 
 export async function POST(req: Request) {
-    const body = await req.json()
+    const rawBody = await req.text()
     const hash = crypto
         .createHmac('sha512', PAYSTACK_SECRET_KEY)
-        .update(JSON.stringify(body))
+        .update(rawBody)
         .digest('hex')
 
     const signature = req.headers.get('x-paystack-signature')
@@ -18,6 +18,7 @@ export async function POST(req: Request) {
         return NextResponse.json({ error: 'Invalid signature' }, { status: 401 })
     }
 
+    const body = JSON.parse(rawBody)
     const { event, data } = body
 
     // We need to associate the event with our user
@@ -35,10 +36,13 @@ export async function POST(req: Request) {
             const expiryDate = new Date()
             expiryDate.setDate(expiryDate.getDate() + 30) // Add 30 days
 
+            // Get the plan from metadata, fallback to 'premium' (was 'active')
+            const plan = data.metadata?.plan || 'premium'
+
             await supabase
                 .from('users')
                 .update({
-                    subscription_status: 'active',
+                    subscription_status: plan,
                     subscription_expiry: expiryDate.toISOString(),
                 })
                 .eq('id', userId)

@@ -2,7 +2,8 @@
 
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { Sparkles, Mic, Calendar, ShieldCheck, ArrowRight } from 'lucide-react'
+import { CheckCircle2, Timer, Sparkles, Mic, Calendar, ShieldCheck, ArrowRight } from 'lucide-react'
+import Mascot from '@/components/dashboard/Mascot'
 
 export default function LandingPage() {
   return (
@@ -31,7 +32,7 @@ export default function LandingPage() {
           className="space-y-6"
         >
           <h1 className="text-5xl md:text-7xl font-bold tracking-tight max-w-4xl mx-auto leading-tight">
-            Organize your day with <span className="text-accent italic">clarity</span>, calmness, and <span className="text-accent italic">intention</span>.
+            Organize your day with <span className="text-accent italic">clarity</span>, calmness, and <span className="text-accent italic">focus</span>.
           </h1>
           <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto font-light">
             A personalised, voice-powered task manager designed for Nigerian students, creators, and professionals.
@@ -58,35 +59,58 @@ export default function LandingPage() {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
-          className="max-w-4xl mx-auto mt-24 p-4 md:p-8 bg-card rounded-[2.5rem] border border-border shadow-2xl relative overflow-hidden"
+          className="max-w-5xl mx-auto mt-24 p-8 md:p-12 bg-white/[0.01] rounded-[3rem] border border-white/5 shadow-2xl relative overflow-hidden"
         >
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-accent to-transparent opacity-30" />
-          <div className="flex flex-col md:flex-row gap-8 items-center text-left">
-            <div className="flex-1 space-y-6">
-              <div className="w-12 h-12 rounded-2xl bg-accent/10 flex items-center justify-center text-accent">
-                <Mic className="w-6 h-6" />
+          <div className="flex flex-col md:flex-row gap-16 items-center">
+            <div className="flex-1 space-y-8 text-left">
+              <div className="w-14 h-14 rounded-2xl bg-accent/10 flex items-center justify-center text-accent border border-accent/20">
+                <Sparkles className="w-6 h-6" />
               </div>
-              <h3 className="text-3xl font-semibold">Your day. Your voice.</h3>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                Anderwork speaks to you in the tone you prefer. Whether you need a gentle push or a
-                calm reminder, we're here to keep you in rhythm.
+              <h3 className="text-4xl font-black text-white leading-tight">Your day. Your way.</h3>
+              <p className="text-xl text-white/40 leading-relaxed font-medium">
+                Anderwork helps you stay on track with reminders that fit your style. Whether you need a gentle push or a direct prompt, we've got you covered.
               </p>
-              <div className="flex gap-4">
-                <span className="px-4 py-2 rounded-full border border-border text-sm font-medium">Encouraging</span>
-                <span className="px-4 py-2 rounded-full bg-accent/5 border border-accent/20 text-sm font-medium text-accent">Calm</span>
-                <span className="px-4 py-2 rounded-full border border-border text-sm font-medium">Direct</span>
+
+              <div className="flex flex-col items-start gap-4 pt-4 border-t border-white/5">
+                <p className="text-xs font-black uppercase tracking-[0.2em] text-accent">Pulse of Excellence</p>
+                <blockquote className="text-2xl font-bold text-white italic leading-tight">
+                  “Your flow is our mission.”
+                </blockquote>
               </div>
             </div>
-            <div className="flex-1 w-full bg-background rounded-3xl border border-border p-6 shadow-inner space-y-4">
-              <div className="h-4 w-1/2 bg-muted rounded-full opacity-30" />
-              <div className="h-16 w-full bg-accent/5 rounded-2xl border border-accent/10 flex items-center px-4 gap-4">
-                <div className="w-6 h-6 rounded-full border-2 border-accent" />
-                <div className="h-4 w-2/3 bg-foreground/10 rounded-full" />
+
+            <div className="flex-1 w-full relative">
+              {/* Product Shot */}
+              <div className="relative z-10 space-y-6">
+                <div className="bg-white/[0.03] backdrop-blur-3xl rounded-[2.5rem] border border-white/10 p-8 shadow-2xl relative overflow-hidden group/card">
+                  <div className="flex flex-nowrap items-center justify-between gap-4 mb-6 overflow-x-auto no-scrollbar">
+                    <div className="flex flex-nowrap items-center gap-2 px-3 py-1 bg-accent/20 rounded-full border border-accent/30 shrink-0">
+                      <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />
+                      <span className="text-[10px] uppercase font-black tracking-widest text-white/90 whitespace-nowrap">In Focus Mode</span>
+                    </div>
+                    <div className="flex flex-nowrap items-center gap-1.5 text-[10px] font-mono font-bold text-accent bg-accent/5 px-2 py-1 rounded-lg shrink-0">
+                      <Timer className="w-4 h-4" />
+                      <span className="whitespace-nowrap">1h 24m 10s</span>
+                    </div>
+                  </div>
+                  <h4 className="text-2xl font-black text-white leading-tight mb-6">Finalize Branding Strategy</h4>
+                  <div className="flex items-center justify-between pt-6 border-t border-white/5">
+                    <div className="flex flex-nowrap items-center gap-3 shrink-0">
+                      <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-accent">
+                        <CheckCircle2 className="w-5 h-5" />
+                      </div>
+                      <span className="text-xs font-bold text-white/40 uppercase tracking-widest whitespace-nowrap">Complete Task</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex justify-center -mt-12 scale-110">
+                  <Mascot mood="happy" />
+                </div>
               </div>
-              <div className="h-16 w-full bg-muted/20 rounded-2xl border border-border/50 flex items-center px-4 gap-4">
-                <div className="w-6 h-6 rounded-full border-2 border-muted-foreground/30" />
-                <div className="h-4 w-1/2 bg-foreground/5 rounded-full" />
-              </div>
+              {/* Glow */}
+              <div className="absolute inset-0 bg-accent/10 blur-[120px] rounded-full" />
             </div>
           </div>
         </motion.div>
@@ -99,7 +123,7 @@ export default function LandingPage() {
             <Calendar className="w-10 h-10 text-accent" />
             <h4 className="text-xl font-bold">Smart Rollover</h4>
             <p className="text-muted-foreground leading-relaxed">
-              Yesterday's incomplete tasks automatically find their way into today's timeline. No stress, just progress.
+              Yesterday's incomplete tasks automatically find their way into today's schedule. No stress, just progress.
             </p>
           </div>
           <div className="space-y-4">
@@ -121,7 +145,7 @@ export default function LandingPage() {
 
       {/* Footer */}
       <footer className="max-w-6xl mx-auto px-6 py-12 text-center text-sm text-muted-foreground">
-        <p>© {new Date().getFullYear()} Anderwork. Made with intention in Nigeria.</p>
+        <p>© {new Date().getFullYear()} Anderwork. Made with care in Nigeria.</p>
       </footer>
     </div>
   )

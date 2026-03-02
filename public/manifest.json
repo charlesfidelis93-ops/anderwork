@@ -1,21 +1,28 @@
 {
     "name": "Anderwork",
     "short_name": "Anderwork",
-    "description": "Personalised, voice-powered task manager.",
+    "description": "Personalised, voice-powered task manager for clarity and rhythm.",
     "start_url": "/",
     "display": "standalone",
-    "background_color": "#faf9f6",
-    "theme_color": "#7c9a92",
+    "background_color": "#050505",
+    "theme_color": "#050505",
+    "orientation": "portrait",
+    "categories": [
+        "productivity",
+        "utilities"
+    ],
     "icons": [
         {
             "src": "/icons/icon-192x192.png",
             "sizes": "192x192",
-            "type": "image/png"
+            "type": "image/png",
+            "purpose": "any maskable"
         },
         {
             "src": "/icons/icon-512x512.png",
             "sizes": "512x512",
-            "type": "image/png"
+            "type": "image/png",
+            "purpose": "any maskable"
         }
     ]
 }
